@@ -27,6 +27,8 @@ file(GLOB StorageTestsSources
     storage_tests.cpp
     storage/*.cpp)
 
+file(GLOB DeploymentTestsSources deployment_tests.cpp deployment/*.cpp)
+
 file(GLOB LibraryTestsSources
     library_tests.cpp
     library/*.cpp)
@@ -87,6 +89,12 @@ add_executable(updater-tests EXCLUDE_FROM_ALL
 add_executable(storage-tests EXCLUDE_FROM_ALL
     ${StorageTestsSources}
     $<TARGET_OBJECTS:UTIL>)
+
+add_executable(deployment-tests EXCLUDE_FROM_ALL ${DeploymentTestsSources})
+add_dependencies(deployment-tests osrm-prepare)
+add_executable(shared-memory-cleanup EXCLUDE_FROM_ALL helpers/shared_memory_cleanup.cpp)
+target_link_libraries(shared-memory-cleanup osrm_store)
+add_dependencies(deployment-tests shared-memory-cleanup)
 
 add_executable(library-tests EXCLUDE_FROM_ALL
 	${LibraryTestsSources})
@@ -171,6 +179,7 @@ target_link_libraries(server-tests osrm ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
 target_link_libraries(util-tests osrm_store ${UTIL_LIBRARIES} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY})
 target_link_libraries(contractor-tests osrm_contract ${CONTRACTOR_LIBRARIES} ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} LibArchive::LibArchive)
 target_link_libraries(storage-tests osrm_store ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} LibArchive::LibArchive)
+target_link_libraries(deployment-tests osrm_deployment ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${Boost_PROGRAM_OPTIONS_LIBRARY})
 
 # Register unit test executables with CTest.
 add_test(NAME installed-preprocessing-headers
@@ -183,6 +192,7 @@ add_test(NAME installed-preprocessing-headers
 # Each test uses a fixture so that ctest automatically builds the executable
 # (and test data where needed) before running it.
 set(TEST_TARGETS
+    deployment-tests
     engine-tests
     contractor-tests
     extractor-tests
