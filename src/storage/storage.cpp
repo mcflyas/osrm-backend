@@ -603,6 +603,7 @@ void Storage::PopulateUpdatableData(const SharedDataIndex &index)
         tar::FileReader reader(path, tar::FileReader::VerifyFingerprint);
         std::uint32_t checksum;
         reader.ReadInto(entry, checksum);
+        *index.GetBlockPtr<std::uint32_t>(entry) = checksum;
         if (config.IsRequiredConfiguredInput(".osrm.edges"))
         {
             const auto guidance_checksum =

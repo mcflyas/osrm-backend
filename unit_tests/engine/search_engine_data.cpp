@@ -9,7 +9,7 @@ namespace
 using MLD = osrm::engine::routing_algorithms::mld::Algorithm;
 using CH = osrm::engine::routing_algorithms::ch::Algorithm;
 using WorkingData = osrm::engine::SearchEngineData<MLD>;
-const osrm::engine::MLDUnpackingCacheKey key{1, 2, 1, 0};
+const osrm::engine::MLDUnpackingCacheKey key{1, 2, 1, 0, 1};
 
 void seedCache(WorkingData &data)
 {
