@@ -284,6 +284,8 @@ class ContiguousInternalMemoryDataFacadeBase : public BaseDataFacade
     { InitializeInternalPointers(allocator->GetIndex(), metric_name, exclude_index, ch); }
 
     // node and edge information access
+    std::size_t GetNumberOfCoordinates() const override final { return m_coordinate_list.size(); }
+
     util::Coordinate GetCoordinateOfNode(const NodeID node_based_node_id) const override final
     { return m_coordinate_list[node_based_node_id]; }
 

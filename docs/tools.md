@@ -4,6 +4,8 @@ OSRM's command-line tools cover the full data pipeline, from raw OSM data to a
 running routing server. See [routing dataset format](dataset-format.md) for how
 OSRM stores and loads the files produced by preprocessing.
 
+The fork also ships a [native road-traffic matrix and route duration tool](road-traffic.md).
+
 ## Common Options
 
 Most pipeline tools accept the following flags. `osrm-prepare` accepts help,

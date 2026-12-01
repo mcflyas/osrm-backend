@@ -28,6 +28,7 @@ class MockBaseDataFacade : public engine::datafacade::BaseDataFacade
   public:
     bool ExcludeNode(const NodeID) const override { return false; };
 
+    std::size_t GetNumberOfCoordinates() const override { return 0; }
     util::Coordinate GetCoordinateOfNode(const NodeID /* id */) const override
     { return {util::FixedLongitude{0}, util::FixedLatitude{0}}; }
     OSMNodeID GetOSMNodeIDOfNode(const NodeID /* id */) const override { return OSMNodeID{0}; }

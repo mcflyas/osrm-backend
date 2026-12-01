@@ -218,6 +218,18 @@ set(LIBRARY_TEST_TARGETS
     library-partition-tests
 )
 
+find_program(OSRM_TRAFFIC_PYTHON NAMES python3)
+if(OSRM_TRAFFIC_PYTHON AND UNIX)
+    add_test(NAME road-traffic-build
+        COMMAND ${CMAKE_COMMAND} --build ${CMAKE_BINARY_DIR} --target
+                osrm-extract osrm-contract osrm-traffic-matrix --config $<CONFIG>)
+    set_tests_properties(road-traffic-build PROPERTIES FIXTURES_SETUP road-traffic-tools)
+    add_test(NAME road-traffic
+        COMMAND ${OSRM_TRAFFIC_PYTHON} ${PROJECT_SOURCE_DIR}/test/traffic/road_traffic.py
+                $<TARGET_FILE_DIR:osrm-traffic-matrix> ${PROJECT_SOURCE_DIR})
+    set_tests_properties(road-traffic PROPERTIES FIXTURES_REQUIRED road-traffic-tools)
+endif()
+
 foreach(t ${TEST_TARGETS})
     # Build step: compile the test executable
     add_test(NAME ${t}-build
