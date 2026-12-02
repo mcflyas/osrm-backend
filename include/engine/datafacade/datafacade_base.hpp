@@ -71,6 +71,8 @@ class BaseDataFacade
     virtual std::string GetTimestamp() const = 0;
 
     // node and edge information access
+    virtual std::size_t GetNumberOfCoordinates() const = 0;
+
     virtual util::Coordinate GetCoordinateOfNode(const NodeID node_based_node_id) const = 0;
 
     virtual OSMNodeID GetOSMNodeIDOfNode(const NodeID node_based_node_id) const = 0;

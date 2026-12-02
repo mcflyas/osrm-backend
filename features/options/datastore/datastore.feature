@@ -17,6 +17,8 @@ Feature: osrm-datastore command line options
 
         When I try to run "osrm-datastore"
         Then stdout should contain "osrm-datastore"
+        And stdout should contain "Options:"
+        And stderr should be empty
         And it should exit successfully
 
     Scenario: osrm-datastore - Updates should work

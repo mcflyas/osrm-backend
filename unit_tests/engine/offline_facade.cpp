@@ -137,6 +137,7 @@ class ContiguousInternalMemoryDataFacade<routing_algorithms::offline::Algorithm>
     unsigned GetCheckSum() const override { return 0; }
 
     // node and edge information access
+    std::size_t GetNumberOfCoordinates() const override { return 0; }
     util::Coordinate GetCoordinateOfNode(const NodeID /*id*/) const override
     { return {osrm::util::FloatLongitude{7.437069}, osrm::util::FloatLatitude{43.749249}}; }
 

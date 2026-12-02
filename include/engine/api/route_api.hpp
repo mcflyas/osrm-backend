@@ -968,7 +968,8 @@ class RouteAPI : public BaseAPI
     MakeLegs(const std::vector<PhantomEndpoints> &leg_endpoints,
              const std::vector<std::vector<PathData>> &unpacked_path_segments,
              const std::vector<bool> &source_traversed_in_reverse,
-             const std::vector<bool> &target_traversed_in_reverse) const
+             const std::vector<bool> &target_traversed_in_reverse,
+             bool include_directions = true) const
     {
         auto result =
             std::make_pair(std::vector<guidance::RouteLeg>(), std::vector<guidance::LegGeometry>());
@@ -1012,8 +1013,9 @@ class RouteAPI : public BaseAPI
                 util::Log(logDEBUG) << "Assembling steps " << std::endl;
                 if (parameters.steps)
                 {
-                    leg.summary = guidance::assembleSummary(
-                        facade, path_data, phantoms.target_phantom, reversed_target);
+                    if (include_directions)
+                        leg.summary = guidance::assembleSummary(
+                            facade, path_data, phantoms.target_phantom, reversed_target);
 
                     auto steps = guidance::assembleSteps(BaseAPI::facade,
                                                          path_data,
@@ -1069,11 +1071,14 @@ class RouteAPI : public BaseAPI
                     leg.steps = guidance::anticipateLaneChange(std::move(leg.steps));
                     leg.steps = guidance::buildIntersections(std::move(leg.steps));
                     leg.steps = guidance::suppressShortNameSegments(std::move(leg.steps));
-                    leg.steps = guidance::assignRelativeLocations(std::move(leg.steps),
-                                                                  leg_geometry,
-                                                                  phantoms.source_phantom,
-                                                                  phantoms.target_phantom);
-                    leg_geometry = guidance::resyncGeometry(std::move(leg_geometry), leg.steps);
+                    if (include_directions)
+                    {
+                        leg.steps = guidance::assignRelativeLocations(std::move(leg.steps),
+                                                                      leg_geometry,
+                                                                      phantoms.source_phantom,
+                                                                      phantoms.target_phantom);
+                        leg_geometry = guidance::resyncGeometry(std::move(leg_geometry), leg.steps);
+                    }
                 }
             }
 

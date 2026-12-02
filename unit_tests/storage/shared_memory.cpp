@@ -107,7 +107,7 @@ BOOST_AUTO_TEST_CASE(get_lock_dir_uses_dev_shm_on_linux)
     BOOST_CHECK(lock_dir.string().find("/dev/shm/osrm-") != std::string::npos);
     BOOST_CHECK(std::filesystem::exists(lock_dir));
 
-    std::filesystem::remove(lock_dir);
+    // This is the shared per-user directory. Other OSRM processes may own entries here.
 }
 #endif
 
